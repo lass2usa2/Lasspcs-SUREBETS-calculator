@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>LASSPCS SUREBETS</title>
+<meta name="description" content="Surebet calculator – Optimal stakes & guaranteed profit"/>
+<meta name="theme-color" content="#080c14"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="LASSPCS SUREBETS"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg0:#080c14;--bg1:#0d1220;--bg2:#111828;--bg3:#162030;
+  --border:#1e2d45;--border2:#243450;
+  --green:#00c853;--green2:#00e676;--red:#ff4d4d;--amber:#f5a623;
+  --text:#e8edf5;--text2:#8899b0;--text3:#4a5a70;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent}
+body{background:var(--bg0);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body.rtl{direction:rtl}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes shine{0%{background-position:-200% center}100%{background-position:200% center}}
+
+.promo-bar{
+  background:linear-gradient(135deg,#0d4d8c 0%,#1a78e5 50%,#0d4d8c 100%);
+  border-bottom:1px solid #1a78e5;padding:9px 12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  position:relative;overflow:hidden
+}
+.promo-bar::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);
+  background-size:200% 100%;animation:shine 4s linear infinite;pointer-events:none
+}
+.promo-txt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;color:#fff;position:relative;z-index:1}
+.promo-bonus{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:#ffd700;letter-spacing:1px;position:relative;z-index:1}
+.promo-code{
+  display:inline-flex;align-items:center;background:#fff;color:#0d4d8c;
+  padding:3px 10px;border-radius:3px;font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;font-size:13px;letter-spacing:1.5px;cursor:pointer;
+  position:relative;z-index:1;border:1px dashed #1a78e5
+}
+.promo-cta{
+  background:#ffd700;color:#0d4d8c;padding:5px 14px;border-radius:3px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;
+  letter-spacing:1.5px;text-decoration:none;position:relative;z-index:1
+}
+
+.hdr{
+  background:var(--bg1);border-bottom:1px solid var(--border);
+  padding:0 14px;height:56px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100
+}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(145deg,#00c853,#00e676 50%,#69f0ae);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,200,83,.35);flex-shrink:0
+}
+.logo-mark svg{width:20px;height:20px}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:1px;line-height:1.1}
+.logo-text span{color:var(--green)}
+.logo-sub{font-size:8px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-top:2px;font-weight:600}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.lang-sw{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.lang-btn{
+  padding:5px 8px;border:none;background:transparent;color:var(--text3);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.5px;cursor:pointer
+}
+.lang-btn.on{background:var(--green);color:#000}
+
+.page{max-width:440px;margin:0 auto;padding:16px 14px 48px}
+.card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;animation:fadeUp .35s ease}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';width:3px;height:13px;background:var(--green);border-radius:2px}
+
+label{display:block;font-size:11px;color:var(--text3);font-weight:600;margin-bottom:6px}
+.input-wrap{position:relative}
+.input-prefix{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--text3);font-family:'Barlow Condensed',sans-serif;pointer-events:none}
+body.rtl .input-prefix{left:auto;right:12px}
+input[type="number"]{
+  width:100%;padding:12px 14px;background:var(--bg0);border:1.5px solid var(--border2);
+  border-radius:10px;color:var(--text);font-size:16px;font-family:'Barlow',sans-serif;outline:none;-webkit-appearance:none
+}
+input.has-prefix{padding-left:50px}
+body.rtl input.has-prefix{padding-left:14px;padding-right:50px}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.12)}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.form-group{margin-bottom:12px}
+
+.toggle{display:flex;background:var(--bg0);border:1.5px solid var(--border2);border-radius:10px;overflow:hidden;margin-bottom:14px;padding:3px;gap:3px}
+.toggle-btn{flex:1;padding:10px 6px;border:none;background:transparent;border-radius:8px;color:var(--text3);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.8px;cursor:pointer}
+.toggle-btn.on{background:var(--green);color:#000;box-shadow:0 2px 8px rgba(0,200,83,.3)}
+
+.odd-label-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.odd-badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:4px;font-family:'Barlow Condensed',sans-serif}
+.odd-badge.b1{background:rgba(0,200,83,.15);color:var(--green);border:1px solid rgba(0,200,83,.25)}
+.odd-badge.bx{background:rgba(245,166,35,.12);color:var(--amber);border:1px solid rgba(245,166,35,.22)}
+.odd-badge.b2{background:rgba(96,165,250,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.22)}
+
+.btn{width:100%;padding:14px;border:none;border-radius:11px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:1.2px;cursor:pointer;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,#00c853,#00e676);color:#000;box-shadow:0 4px 16px rgba(0,200,83,.3)}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);background-size:200% 100%;animation:shine 3.5s linear infinite;pointer-events:none}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--text2);margin-top:8px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-sm{padding:10px;border-radius:9px;border:1.5px solid var(--border2);background:var(--bg0);color:var(--text2);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.8px;cursor:pointer}
+
+#result{animation:scaleIn .35s ease}
+.profit-card{border-radius:14px;padding:20px 16px;text-align:center;margin-bottom:12px}
+.profit-card.yes{background:linear-gradient(145deg,#042f1a,#0a3d22 60%,#0d4a28);border:1.5px solid rgba(0,200,83,.4);box-shadow:0 0 30px rgba(0,200,83,.1)}
+.profit-card.no{background:linear-gradient(145deg,#2a1010,#3d1515 60%,#4a1a1a);border:1.5px solid rgba(255,77,77,.35)}
+.profit-card .status{display:inline-flex;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.profit-card.yes .status{background:rgba(0,200,83,.2);color:var(--green2)}
+.profit-card.no .status{background:rgba(255,77,77,.2);color:#fca5a5}
+.profit-card .amount{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;line-height:1;margin-bottom:4px}
+.profit-card.yes .amount{color:var(--green2)}
+.profit-card.no .amount{color:#f87171}
+.profit-card .pct{font-size:14px;font-weight:600}
+.profit-card.yes .pct{color:#86efac}
+.profit-card.no .pct{color:#fca5a5}
+.profit-card .hint{font-size:11px;color:var(--text3);margin-top:8px}
+
+.stake-card{background:var(--bg0);border:1px solid var(--border);border-radius:12px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.stake-left{display:flex;align-items:center;gap:10px}
+.stake-num{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px}
+.stake-num.n1{background:rgba(0,200,83,.15);color:var(--green)}
+.stake-num.nx{background:rgba(245,166,35,.12);color:var(--amber)}
+.stake-num.n2{background:rgba(96,165,250,.12);color:#60a5fa}
+.stake-name{font-weight:600;font-size:13px}
+.stake-odds{font-size:11px;color:var(--text3);margin-top:1px}
+.stake-amt{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;color:var(--green);text-align:end}
+.stake-amt-lbl{font-size:9px;color:var(--text3);font-weight:600;text-align:end}
+
+.info-box{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px 13px;font-size:12px;color:var(--text2);line-height:1.6;margin-top:10px}
+.info-box strong{color:var(--green)}
+.info-box.danger strong{color:#f87171}
+
+.tip-card{background:linear-gradient(135deg,rgba(0,200,83,.06),rgba(0,200,83,.02));border:1px solid rgba(0,200,83,.15);border-radius:12px;padding:13px 14px;margin-bottom:14px}
+.tip-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--green);margin-bottom:6px}
+.tip-text{font-size:12px;color:var(--text2);line-height:1.55}
+
+footer{text-align:center;padding:8px 14px 28px;color:var(--text3);font-size:11px;line-height:1.55}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.soc{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:20px;
+  text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:.5px;border:1px solid transparent
+}
+.soc.tg{background:rgba(0,136,204,.12);border-color:rgba(0,136,204,.3);color:#29b6f6}
+.soc.yt{background:rgba(255,0,0,.1);border-color:rgba(255,0,0,.25);color:#ff5252}
+.soc.x{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#e8edf5}
+.soc:active{opacity:.85}
+.codes-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;font-size:11px;color:var(--text3)}
+.codes-row b{color:var(--green);cursor:pointer}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg2);border:1px solid var(--green);color:var(--green);padding:10px 18px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="promo-bar">
+  <span class="promo-txt">1xBet</span>
+  <span class="promo-bonus">BONUS 200%</span>
+  <span class="promo-code" onclick="copyCode('GOLD22')">GOLD22</span>
+  <span class="promo-code" onclick="copyCode('LEO19')">Melbet LEO19</span>
+  <a class="promo-cta" href="https://reffpa.com/L?tag=d_1705277m_97c_GOLD22&site=1705277&ad=97&r=registration" target="_blank" rel="noopener" data-i="signup">INSCRIPTION</a>
+</div>
+
+<header class="hdr">
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8h14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8l-2.5 7h5L5 8z" fill="#000" opacity=".9"/><path d="M19 8l-2.5 7h5L19 8z" fill="#000" opacity=".9"/><circle cx="12" cy="3" r="1.5" fill="#000"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">LASSPCS <span>SUREBETS</span></div>
+      <div class="logo-sub" data-i="subtitle">Calculateur d'arbitrage</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="lang-sw">
+      <button class="lang-btn on" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="tip-card">
+    <div class="tip-title" data-i="tipTitle">💡 RAPPEL RAPIDE</div>
+    <div class="tip-text" data-i="tipText">Un surebet existe si la somme des 1/cotes est <strong style="color:var(--green)">&lt; 1</strong>. Pour ≥ 1 % de profit : vise une somme &lt; 0,99.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i="params">PARAMÈTRES</div>
+    <div class="form-group">
+      <label data-i="totalStake">Mise totale</label>
+      <div class="input-wrap">
+        <span class="input-prefix">FCFA</span>
+        <input type="number" id="totalStake" class="has-prefix" value="10000" min="100" step="100" inputmode="numeric">
+      </div>
+    </div>
+    <label style="margin-bottom:7px" data-i="numOutcomes">Nombre d'issues</label>
+    <div class="toggle">
+      <button class="toggle-btn" id="btn2" onclick="setOutcomes(2)" data-i="twoOut">2 ISSUES</button>
+      <button class="toggle-btn on" id="btn3" onclick="setOutcomes(3)" data-i="threeOut">3 ISSUES</button>
+    </div>
+    <div id="oddsBox"></div>
+    <button class="btn btn-primary" onclick="calculate()" data-i="calcBtn">CALCULER LES MISES</button>
+    <button class="btn btn-ghost" onclick="resetAll()" data-i="resetBtn">RÉINITIALISER</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card" style="padding-top:14px">
+      <div class="card-title" style="margin-bottom:12px" data-i="result">RÉSULTAT</div>
+      <div class="profit-card" id="profitCard">
+        <div class="status" id="profitStatus">✓ SUREBET</div>
+        <div class="amount" id="profitValue">+0</div>
+        <div class="pct" id="profitPercent">+0,00 %</div>
+        <div class="hint" id="profitHint"></div>
+      </div>
+      <div id="stakeList"></div>
+      <div class="info-box" id="summary"></div>
+      <div class="btn-row">
+        <button class="btn-sm" onclick="copyStakes()" data-i="copyBtn">📋 COPIER</button>
+        <button class="btn-sm" onclick="shareResult()" data-i="shareBtn">📤 PARTAGER</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div data-i="footer">LASSPCS SUREBETS · Calculateur d'arbitrage<br>Jouez responsablement · 18+</div>
+  <div class="socials">
+    <a class="soc tg" href="https://t.me/XBETGOLD22" target="_blank" rel="noopener">Telegram</a>
+    <a class="soc tg" href="https://t.me/lasspcs" target="_blank" rel="noopener">@Lasspcs</a>
+    <a class="soc yt" href="https://www.youtube.com/@lasspcs?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+    <a class="soc x" href="https://x.com/lasspcs" target="_blank" rel="noopener">X @lasspcs</a>
+  </div>
+  <div class="codes-row">
+    1xBet: <b onclick="copyCode('GOLD22')">GOLD22</b>
+    · Melbet: <b onclick="copyCode('LEO19')">LEO19</b>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const T = {
+  fr: {
+    subtitle:"Calculateur d'arbitrage", signup:"INSCRIPTION", tipTitle:"💡 RAPPEL RAPIDE",
+    tipText:'Un surebet existe si la somme des 1/cotes est <strong style="color:var(--green)">&lt; 1</strong>. Pour ≥ 1 % de profit : vise une somme &lt; 0,99.',
+    params:"PARAMÈTRES", totalStake:"Mise totale", numOutcomes:"Nombre d'issues",
+    twoOut:"2 ISSUES", threeOut:"3 ISSUES",
+    labels2:["Issue 1","Issue 2"], labels3:["1 — Domicile","X — Nul","2 — Extérieur"],
+    calcBtn:"CALCULER LES MISES", resetBtn:"RÉINITIALISER", result:"RÉSULTAT",
+    surebet:"✓ SUREBET", surebet1:"✓ SUREBET ≥ 1 %", noSure:"✗ PAS DE SUREBET",
+    hintYes:"Profit garanti quelle que soit l'issue", hintNo:"Les cotes ne couvrent pas toutes les issues",
+    stake:"MISE", copyBtn:"📋 COPIER", shareBtn:"📤 PARTAGER",
+    yesSure:'<strong>Oui, c\'est un surebet.</strong><br>Probabilités combinées : <strong>{p} %</strong>.<br>Retour garanti ≈ <strong>{r} FCFA</strong>.',
+    noSureMsg:'<strong>Ce n\'est pas un surebet.</strong><br>Probabilités combinées : <strong>{p} %</strong> (≥ 100 %).<br>Vérifie les cotes sur 1xBet, Betclic…',
+    footer:"LASSPCS SUREBETS · Calculateur d'arbitrage<br>Jouez responsablement · 18+",
+    copied:"Mises copiées !", invalidStake:"Mise invalide", invalidOdd:"Cote invalide", calcFirst:"Calcule d'abord"
+  },
+  en: {
+    subtitle:"Arbitrage calculator", signup:"SIGN UP", tipTitle:"💡 QUICK TIP",
+    tipText:'A surebet exists if the sum of 1/odds is <strong style="color:var(--green)">&lt; 1</strong>. For ≥ 1% profit: aim for a sum &lt; 0.99.',
+    params:"SETTINGS", totalStake:"Total stake", numOutcomes:"Number of outcomes",
+    twoOut:"2 WAYS", threeOut:"3 WAYS",
+    labels2:["Outcome 1","Outcome 2"], labels3:["1 — Home","X — Draw","2 — Away"],
+    calcBtn:"CALCULATE STAKES", resetBtn:"RESET", result:"RESULT",
+    surebet:"✓ SUREBET", surebet1:"✓ SUREBET ≥ 1%", noSure:"✗ NO SUREBET",
+    hintYes:"Guaranteed profit whatever the outcome", hintNo:"Odds do not cover all outcomes",
+    stake:"STAKE", copyBtn:"📋 COPY", shareBtn:"📤 SHARE",
+    yesSure:'<strong>Yes, this is a surebet.</strong><br>Combined probabilities: <strong>{p}%</strong>.<br>Guaranteed return ≈ <strong>{r} FCFA</strong>.',
+    noSureMsg:'<strong>This is not a surebet.</strong><br>Combined probabilities: <strong>{p}%</strong> (≥ 100%).<br>Check odds on 1xBet, Betclic…',
+    footer:"LASSPCS SUREBETS · Arbitrage calculator<br>Play responsibly · 18+",
+    copied:"Stakes copied!", invalidStake:"Invalid stake", invalidOdd:"Invalid odd", calcFirst:"Calculate first"
+  },
+  es: {
+    subtitle:"Calculadora de arbitraje", signup:"REGISTRO", tipTitle:"💡 CONSEJO RÁPIDO",
+    tipText:'Un surebet existe si la suma de 1/cuotas es <strong style="color:var(--green)">&lt; 1</strong>. Para ≥ 1% de beneficio: apunta a una suma &lt; 0,99.',
+    params:"PARÁMETROS", totalStake:"Apuesta total", numOutcomes:"Número de resultados",
+    twoOut:"2 VÍAS", threeOut:"3 VÍAS",
+    labels2:["Resultado 1","Resultado 2"], labels3:["1 — Local","X — Empate","2 — Visitante"],
+    calcBtn:"CALCULAR APUESTAS", resetBtn:"REINICIAR", result:"RESULTADO",
+    surebet:"✓ SUREBET", surebet1:"✓ SUREBET ≥ 1%", noSure:"✗ NO HAY SUREBET",
+    hintYes:"Beneficio garantizado sea cual sea el resultado", hintNo:"Las cuotas no cubren todos los resultados",
+    stake:"APUESTA", copyBtn:"📋 COPIAR", shareBtn:"📤 COMPARTIR",
+    yesSure:'<strong>Sí, es un surebet.</strong><br>Probabilidades combinadas: <strong>{p}%</strong>.<br>Retorno garantizado ≈ <strong>{r} FCFA</strong>.',
+    noSureMsg:'<strong>No es un surebet.</strong><br>Probabilidades combinadas: <strong>{p}%</strong> (≥ 100%).<br>Verifica las cuotas en 1xBet, Betclic…',
+    footer:"LASSPCS SUREBETS · Calculadora de arbitraje<br>Juega responsablemente · 18+",
+    copied:"¡Apuestas copiadas!", invalidStake:"Apuesta inválida", invalidOdd:"Cuota inválida", calcFirst:"Calcula primero"
+  },
+  ar: {
+    subtitle:"حاسبة المراجحة", signup:"تسجيل", tipTitle:"💡 تذكير سريع",
+    tipText:'يوجد شوربت إذا كان مجموع 1/الاحتمالات <strong style="color:var(--green)">&lt; 1</strong>. لربح ≥ 1٪: استهدف مجموعًا &lt; 0.99.',
+    params:"الإعدادات", totalStake:"المبلغ الإجمالي", numOutcomes:"عدد النتائج",
+    twoOut:"نتيجتان", threeOut:"3 نتائج",
+    labels2:["نتيجة 1","نتيجة 2"], labels3:["1 — المضيف","X — تعادل","2 — الضيف"],
+    calcBtn:"احسب المبالغ", resetBtn:"إعادة تعيين", result:"النتيجة",
+    surebet:"✓ شوربت", surebet1:"✓ شوربت ≥ 1٪", noSure:"✗ لا يوجد شوربت",
+    hintYes:"ربح مضمون مهما كانت النتيجة", hintNo:"الاحتمالات لا تغطي جميع النتائج",
+    stake:"مبلغ", copyBtn:"📋 نسخ", shareBtn:"📤 مشاركة",
+    yesSure:'<strong>نعم، هذا شوربت.</strong><br>الاحتمالات المجمعة: <strong>{p}٪</strong>.<br>العائد المضمون ≈ <strong>{r} FCFA</strong>.',
+    noSureMsg:'<strong>هذا ليس شوربت.</strong><br>الاحتمالات المجمعة: <strong>{p}٪</strong> (≥ 100٪).<br>تحقق من الاحتمالات على 1xBet و Betclic…',
+    footer:"LASSPCS SUREBETS · حاسبة المراجحة<br>العب بمسؤولية · +18",
+    copied:"تم نسخ المبالغ!", invalidStake:"مبلغ غير صالح", invalidOdd:"احتمال غير صالح", calcFirst:"احسب أولاً"
+  }
+};
+
+let lang = localStorage.getItem('lasspcs_lang') || 'fr';
+let numOutcomes = 3;
+let lastStakes = [];
+const defaults2 = [2.10, 1.95];
+const defaults3 = [2.50, 3.40, 2.80];
+
+function t(){ return T[lang] || T.fr; }
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem('lasspcs_lang', l);
+  document.documentElement.lang = l;
+  document.body.classList.toggle('rtl', l === 'ar');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  applyI18n();
+  renderOdds();
+  document.getElementById('result').classList.add('hidden');
+}
+
+function applyI18n(){
+  const tr = t();
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    if (tr[key] !== undefined) el.innerHTML = tr[key];
+  });
+}
+
+function setOutcomes(n){
+  numOutcomes = n;
+  document.getElementById('btn2').classList.toggle('on', n === 2);
+  document.getElementById('btn3').classList.toggle('on', n === 3);
+  renderOdds();
+  document.getElementById('result').classList.add('hidden');
+}
+
+function renderOdds(){
+  const tr = t();
+  const labels = numOutcomes === 2 ? tr.labels2 : tr.labels3;
+  const badges = numOutcomes === 2 ? ['b1','b2'] : ['b1','bx','b2'];
+  const badgeTxt = numOutcomes === 2 ? ['1','2'] : ['1','X','2'];
+  const defaults = numOutcomes === 2 ? defaults2 : defaults3;
+  let html = '';
+  for (let i = 0; i < numOutcomes; i++){
+    html += '<div class="form-group"><div class="odd-label-row"><span class="odd-badge '+badges[i]+'">'+badgeTxt[i]+'</span><label style="margin:0">'+labels[i]+'</label></div><input type="number" id="odd'+i+'" value="'+defaults[i]+'" min="1.01" step="0.01" inputmode="decimal"></div>';
+  }
+  document.getElementById('oddsBox').innerHTML = html;
+}
+
+function calculate(){
+  const tr = t();
+  const total = parseFloat(document.getElementById('totalStake').value);
+  if (!total || total <= 0){ showToast(tr.invalidStake); return; }
+  const odds = [];
+  for (let i = 0; i < numOutcomes; i++){
+    const v = parseFloat(document.getElementById('odd'+i).value);
+    if (!v || v <= 1){ showToast(tr.invalidOdd); return; }
+    odds.push(v);
+  }
+  let sumInv = 0;
+  odds.forEach(o => sumInv += 1/o);
+  const isSure = sumInv < 1;
+  const factor = 1/sumInv;
+  const profit = total * (factor - 1);
+  const pct = (factor - 1) * 100;
+
+  const card = document.getElementById('profitCard');
+  document.getElementById('result').classList.remove('hidden');
+  if (isSure){
+    card.className = 'profit-card yes';
+    document.getElementById('profitStatus').textContent = pct >= 1 ? tr.surebet1 : tr.surebet;
+    document.getElementById('profitHint').textContent = tr.hintYes;
+  } else {
+    card.className = 'profit-card no';
+    document.getElementById('profitStatus').textContent = tr.noSure;
+    document.getElementById('profitHint').textContent = tr.hintNo;
+  }
+  document.getElementById('profitValue').textContent = (profit>=0?'+':'') + Math.round(profit).toLocaleString('fr-FR') + ' FCFA';
+  document.getElementById('profitPercent').textContent = (pct>=0?'+':'') + pct.toFixed(2).replace('.',',') + ' %';
+
+  const labels = numOutcomes === 2 ? tr.labels2 : tr.labels3;
+  const numClass = numOutcomes === 2 ? ['n1','n2'] : ['n1','nx','n2'];
+  const numTxt = numOutcomes === 2 ? ['1','2'] : ['1','X','2'];
+  lastStakes = [];
+  let list = '';
+  odds.forEach((odd,i) => {
+    const stake = total * (1/odd) / sumInv;
+    lastStakes.push({label: labels[i], odd, stake: Math.round(stake)});
+    list += '<div class="stake-card"><div class="stake-left"><div class="stake-num '+numClass[i]+'">'+numTxt[i]+'</div><div><div class="stake-name">'+labels[i]+'</div><div class="stake-odds">'+odd.toFixed(2)+'</div></div></div><div><div class="stake-amt-lbl">'+tr.stake+'</div><div class="stake-amt">'+Math.round(stake).toLocaleString('fr-FR')+'</div></div></div>';
+  });
+  document.getElementById('stakeList').innerHTML = list;
+
+  const p = (sumInv*100).toFixed(2).replace('.',',');
+  const r = Math.round(total*factor).toLocaleString('fr-FR');
+  const sumBox = document.getElementById('summary');
+  if (isSure){
+    sumBox.className = 'info-box';
+    sumBox.innerHTML = tr.yesSure.replace('{p}',p).replace('{r}',r);
+  } else {
+    sumBox.className = 'info-box danger';
+    sumBox.innerHTML = tr.noSureMsg.replace('{p}',p);
+  }
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function copyStakes(){
+  const tr = t();
+  if (!lastStakes.length){ showToast(tr.calcFirst); return; }
+  const total = parseFloat(document.getElementById('totalStake').value);
+  const lines = lastStakes.map(s => s.label+' @ '+s.odd.toFixed(2)+' → '+s.stake.toLocaleString('fr-FR')+' FCFA');
+  const text = 'LASSPCS SUREBETS\n'+total.toLocaleString('fr-FR')+' FCFA\n'+lines.join('\n')+'\n'+document.getElementById('profitValue').textContent;
+  navigator.clipboard.writeText(text).then(()=>showToast(tr.copied)).catch(()=>{});
+}
+
+function shareResult(){
+  const tr = t();
+  if (!lastStakes.length){ showToast(tr.calcFirst); return; }
+  const text = 'LASSPCS SUREBETS\n'+document.getElementById('profitValue').textContent+' ('+document.getElementById('profitPercent').textContent+')';
+  if (navigator.share) navigator.share({title:'LASSPCS SUREBETS',text}).catch(()=>{});
+  else navigator.clipboard.writeText(text).then(()=>showToast(tr.copied));
+}
+
+function resetAll(){
+  document.getElementById('totalStake').value = 10000;
+  setOutcomes(3);
+  document.getElementById('result').classList.add('hidden');
+  lastStakes = [];
+}
+
+function copyCode(code){
+  code = code || 'GOLD22';
+  navigator.clipboard.writeText(code).then(()=>showToast(code + ' ✓')).catch(()=>{});
+}
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+setLang(lang);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
